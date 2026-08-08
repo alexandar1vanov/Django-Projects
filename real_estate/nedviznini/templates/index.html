@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'bootstrap.css' %}">
+</head>
+<body>
+<div>
+    {% for estate in estates %}
+    <div>
+        <h3>{{estate.name}}</h3>
+        <p>Area: {{estate.area}}</p>
+        <p>Price: {{estate.total_price}}</p>
+            <a href="{% url 'estate_edit' estate.id %}" class="btn btn-primary">Edit</a>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

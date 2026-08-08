@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'bootstrap.css' %}">
+
+</head>
+<body>
+<h3>Products</h3>
+<div class="d-flex">
+    {% for cake in cakes %}
+    <div class="card-body">
+        <div class="card-img">
+            <img src="{{ cake.image.url }}" style="width: 200px; height: 200px">
+        </div>
+        <h4>{{ cake.name }}</h4>
+        <p>{{ cake.description }}</p>
+        <p>{{ cake.baker.name }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div>
+    <a href="{% url 'add' %}">Get Started</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'bootstrap.css' %}">
+</head>
+<body>
+
+<h1>Index</h1>
+
+<div>
+    {% for exhibition in exhibitions %}
+    <div>
+        <h4>{{exhibition.title}}</h4>
+        <p>{{exhibition.location}}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div>
+    {% for artwork in artworks %}
+    <div>
+        <h4>{{artwork.title}}</h4>
+        <img src="{{ artwork.image.url }}" style="width: 200px; height: 200px">
+    </div>
+    {% endfor %}
+</div>
+
+<div>
+    <a href="{% url 'add' %}" class="btn-success">Create art</a>
+</div>
+
+</body>
+</html>
